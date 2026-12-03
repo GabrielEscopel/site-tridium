@@ -37,6 +37,7 @@ export function CarrosselFotos({
   className = "",
   tamanhos = "(min-width: 1280px) 30vw, (min-width: 768px) 45vw, 100vw",
   variante = "padrao",
+  sobDemanda = false,
 }: {
   fotos: readonly FotoCard[];
   /** true na primeira linha da grade: carrega sem esperar o scroll. */
@@ -48,8 +49,21 @@ export function CarrosselFotos({
       pontinhos no rodape da foto, como na imobiliaria de referencia.
       "padrao" e o do portfolio de obras: setas retas e contador 1/3. */
   variante?: "padrao" | "anuncio";
+  /** Só põe no DOM a foto aberta e as já folheadas.
+   *
+   *  `loading="lazy"` NÃO BASTA numa página com muitos carrosséis. O
+   *  navegador adia pelo scroll, não pela opacidade: quando o card entra na
+   *  tela, as seis fotos dele entram na fila de download, mesmo as cinco
+   *  invisíveis. Numa página com 23 cards isso é a diferença entre 1 MB e
+   *  6 MB — e esta página é aberta no celular, por quem administra shopping.
+   *
+   *  Fica opcional porque a carteira de imóveis tem três fotos por card e
+   *  ganha mais com o carregamento adiantado do que perde em peso. */
+  sobDemanda?: boolean;
 }) {
   const [atual, setAtual] = useState(0);
+  /* Índices que já foram abertos. Quem saiu do DOM não volta a baixar. */
+  const [vistas, setVistas] = useState<readonly number[]>([0]);
   const total = fotos.length;
 
   if (!total) return null;
@@ -58,12 +72,17 @@ export function CarrosselFotos({
     /* O card pode ser um link inteiro: sem isto, folhear abriria a página. */
     e.preventDefault();
     e.stopPropagation();
-    setAtual((i) => (i + passo + total) % total);
+    const proxima = (atual + passo + total) % total;
+    setAtual(proxima);
+    if (sobDemanda && !vistas.includes(proxima)) {
+      setVistas((v) => [...v, proxima]);
+    }
   };
 
   return (
     <div className={`group/foto relative overflow-hidden bg-inset ${className}`}>
-      {fotos.map((foto, i) => (
+      {fotos.map((foto, i) =>
+        sobDemanda && !vistas.includes(i) ? null : (
         <Image
           key={foto.src}
           src={foto.src}
@@ -78,7 +97,8 @@ export function CarrosselFotos({
             i === atual ? "opacity-100" : "opacity-0"
           }`}
         />
-      ))}
+        )
+      )}
 
       {fotos[atual]?.provisoria && (
         <span className="absolute bottom-2 left-2 z-10 inline-flex items-center gap-2 border border-dashed border-white/70 bg-black/60 px-2 py-0.5 font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-white">

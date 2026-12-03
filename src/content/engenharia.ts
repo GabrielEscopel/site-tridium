@@ -214,18 +214,25 @@ export const cases: CaseItem[] = [
        claraboias serradas, o porcelanato de 2,70 m da praça, a placa com o
        nome do shopping.
 
-       O QUE CONTINUA [A CONFIRMAR] são os nomes que a transcrição não deixa
-       claros — ela é fala gravada, com os erros de transcrição que isso
-       traz. O nome da faculdade saiu como "univante"/"unha van", e o órgão
-       público como "serra"/"cerco"/"cerpo". Metragem e atividade estão
-       ditas com clareza; o nome, não, e nome errado numa página pública é
-       pior do que nome nenhum.
+       A FACULDADE JÁ TEM NOME. A transcrição trazia "univante"/"unha van",
+       e a pasta de fotos do cliente diz "Faculdade Uniavan". Duas linhas
+       independentes batem: a Rede Avantis (UNIAVAN) anunciou em 2018 o
+       campus no Floripa Shopping, no piso L1, e o parecer CNE/CES 108/2024
+       credencia o campus fora de sede da UNIAVAN em Florianópolis na
+       Rodovia José Carlos Daux, 3.116 — o endereço do shopping. Com isso o
+       nome entrou na página.
 
-       ⚠ NOMES DE TERCEIROS. A página cita Voss Engenharia, Centauro,
-       Riachuelo, C&A e a unidade de passaportes da Polícia Federal porque
-       o cliente pediu e disse ter a documentação arquivada. Vale um aviso
-       à Voss antes de publicar: a obra foi tocada como parceira dela, e
-       quem administrou costuma querer saber que o nome vai ao ar. */
+       O QUE CONTINUA [A CONFIRMAR] é o órgão público de fiscalização com
+       2.000 m², que a transcrição deu como "serra"/"cerco"/"cerpo".
+       Metragem e atividade estão ditas com clareza; o nome, não, e nome
+       errado numa página pública é pior do que nome nenhum.
+
+       ⚠ NOMES DE TERCEIROS. A página cita Voss Engenharia, UNIAVAN,
+       Centauro, Riachuelo, C&A e a unidade de passaportes da Polícia
+       Federal porque o cliente pediu e disse ter a documentação arquivada.
+       Vale um aviso à Voss antes de publicar: a obra foi tocada como
+       parceira dela, e quem administrou costuma querer saber que o nome
+       vai ao ar. */
     pagina: {
       chamada:
         "Dez anos de obra dentro do mesmo shopping em funcionamento: o retrofit geral da parte interna, feito de madrugada, entregue limpo antes de cada abertura — e sem um acidente em obra desse porte.",
@@ -245,48 +252,108 @@ export const cases: CaseItem[] = [
         { valor: "6", rotulo: "claraboias retiradas" },
         { valor: "0", rotulo: "acidentes em dez anos" },
       ],
-      /* AS FRENTES, em grade visual. Três têm foto real; as demais mostram o
-         painel de pendente, que diz exatamente o que falta fotografar. É
-         texto honesto para quem lê e lista de produção para a casa — e, como
-         o link vai para administração de shopping, vazio marcado é melhor do
-         que foto de banco fingindo ser obra nossa. */
+      /* AS FRENTES, em grade visual, cada uma com até seis fotos reais.
+
+         A PRIMEIRA FOTO DE CADA FRENTE É A QUE APARECE NA GRADE, e por isso
+         é a mais legível — quase sempre a obra pronta. As de processo vêm
+         atrás, ao folhear: quem administra shopping reconhece o serviço pela
+         foto do meio da obra, não pela do dia da entrega.
+
+         AS FOTOS VIERAM DO ARQUIVO DA CASA e passaram só por redução de
+         tamanho e correção de exposição medida — nenhuma montagem, nenhum
+         corte que mude o que está na cena. Muitas são de celular em obra
+         noturna, e vinham escuras demais para ler.
+
+         AINDA SEM FOTO: as claraboias, o corredor do retrofit geral e a
+         decoração de Natal. Ficam com o painel de pendente, que diz o que
+         falta fotografar. Foto de banco aqui seria mentira: esta página vai
+         para administração de shopping. */
       frentes: [
         {
           titulo: "Fachada de vidro",
           quando: "2019",
           texto:
             "O que hoje é vidro era parede de alvenaria com reboco e pilares. A Tridium demoliu à noite, mantendo apenas o estrutural, e preparou os pilares e as cantoneiras para a empresa especializada instalar os vidros. Sem danificar nada do shopping em operação.",
-          foto: {
-            src: "/img/engenharia/obra-floripa-shopping.webp",
-            alt: "Fachada envidraçada do Floripa Shopping vista do alto",
-          },
+          fotos: [
+            {
+              src: "/img/engenharia/obra-floripa-shopping.webp",
+              alt: "Fachada envidraçada do Floripa Shopping vista do alto",
+            },
+            {
+              src: "/img/engenharia/floripa/fachada-vidro-01.webp",
+              alt: "Pano de vidro azulado da fachada visto de baixo, com as cantoneiras e a estrutura aparentes",
+            },
+          ],
         },
         {
           titulo: "Praça de alimentação",
           texto:
             "Refeita por inteiro. Porcelanato de 2,70 m, cantoneiras de acabamento, juntas de dilatação executadas à vista e frisos marcando a junção entre pisos. Todas as mesas e cadeiras montadas pela equipe da casa.",
-          foto: {
-            src: "/img/engenharia/obra-floripa-shopping-02.webp",
-            alt: "Praça de alimentação reformada: piso claro, mobiliário novo e iluminação linear no forro",
-            posicao: "center 62%",
-          },
-        },
-        {
-          titulo: "Cobertura e estrutura metálica",
-          texto:
-            "Tratamento e pintura da estrutura metálica do vão livre, em altura, sobre a área que horas depois recebe público. Pintura em aço é proteção, não acabamento: é ela que separa a estrutura da umidade.",
-          foto: {
-            src: "/img/engenharia/obra-floripa-shopping-03.webp",
-            alt: "Estrutura metálica da cobertura repintada, vista de baixo",
-            posicao: "center 40%",
-          },
+          fotos: [
+            {
+              src: "/img/engenharia/obra-floripa-shopping-02.webp",
+              alt: "Praça de alimentação reformada: piso claro, mobiliário novo e iluminação linear no forro",
+              posicao: "center 62%",
+            },
+          ],
         },
         {
           titulo: "Seis mesaninos",
           texto:
-            "Em seis pontos havia vãos abertos com guarda-corpo, olhando para o piso de baixo. Guarda-corpo removido, estrutura e piso executados em cima, fechamento em gesso por baixo e iluminação trocada — área comercial nova sem ampliar o prédio.",
-          fotoPendente:
-            "Um dos mesaninos construídos, com os quiosques instalados em cima",
+            "Em seis pontos havia vãos abertos com guarda-corpo, olhando para o piso de baixo. Guarda-corpo removido, malha e laje concretadas em cima, fechamento em gesso por baixo e iluminação trocada — área comercial nova sem ampliar o prédio.",
+          fotos: [
+            {
+              src: "/img/engenharia/floripa/mesaninos-01.webp",
+              alt: "Piso superior pronto e ocupado por loja, com a escada rolante e a claraboia ao fundo",
+            },
+            {
+              src: "/img/engenharia/floripa/mesaninos-02.webp",
+              alt: "Área de estar montada sobre o mesanino: sofás, mesas e jardineiras",
+            },
+            {
+              src: "/img/engenharia/floripa/mesaninos-03.webp",
+              alt: "Mesanino em uso, com mobiliário de loja e o guarda-corpo novo",
+            },
+            {
+              src: "/img/engenharia/floripa/mesaninos-04.webp",
+              alt: "Piso novo assentado sobre a laje do mesanino, antes da mobília",
+            },
+            {
+              src: "/img/engenharia/floripa/mesaninos-05.webp",
+              alt: "Malha de aço e concretagem da laje do mesanino, sobre o vão",
+            },
+            {
+              src: "/img/engenharia/floripa/mesaninos-06.webp",
+              alt: "Mesanino pronto visto do corredor, com o piso de mármore à frente",
+            },
+          ],
+        },
+        {
+          titulo: "Passarela sobre o vão",
+          texto:
+            "Ligação construída por cima do vão central, no mesmo princípio dos mesaninos: estrutura, malha e laje executadas à noite, forro fechado por baixo e piso assentado — com o shopping abrindo no dia seguinte sobre a área de obra.",
+          fotos: [
+            {
+              src: "/img/engenharia/floripa/passarela-01.webp",
+              alt: "Passarela pronta: forro branco novo com luminárias embutidas",
+            },
+            {
+              src: "/img/engenharia/floripa/passarela-02.webp",
+              alt: "Vão central do shopping com o piso polido e o guarda-corpo novo",
+            },
+            {
+              src: "/img/engenharia/floripa/passarela-03.webp",
+              alt: "Estrutura do forro sendo montada sobre a área de lojas, com plataforma elevatória",
+            },
+            {
+              src: "/img/engenharia/floripa/passarela-04.webp",
+              alt: "Plataforma da passarela em construção, avançando sobre o vão",
+            },
+            {
+              src: "/img/engenharia/floripa/passarela-05.webp",
+              alt: "Malha de aço montada e concreto sendo espalhado no piso da passarela",
+            },
+          ],
         },
         {
           titulo: "Seis claraboias",
@@ -294,6 +361,68 @@ export const cases: CaseItem[] = [
             "A praça recebia luz natural por seis claraboias. As seis foram serradas e cortadas à noite, com profissional protegendo o shopping embaixo durante todo o serviço, e os vãos concretados para o forro fechar no dia seguinte.",
           fotoPendente:
             "O teto da praça depois do fechamento, onde ficavam as claraboias",
+        },
+        {
+          titulo: "Corte de concreto e demolição de piso",
+          texto:
+            "Serra de piso, marreta e rompedor, de madrugada, com o entulho retirado antes da abertura. Corte de concreto é o serviço mais barulhento e mais sujo da obra — é por isso que ele acontece quando não há ninguém no shopping.",
+          fotos: [
+            {
+              src: "/img/engenharia/floripa/corte-de-piso-01.webp",
+              alt: "Operador conduzindo a serra de piso, com as placas de concreto já cortadas empilhadas ao lado",
+            },
+            {
+              src: "/img/engenharia/floripa/corte-de-piso-02.webp",
+              alt: "Duas serras de piso trabalhando ao mesmo tempo, com a poeira do corte no ar",
+            },
+            {
+              src: "/img/engenharia/floripa/corte-de-piso-03.webp",
+              alt: "Equipe lavando e cortando a laje junto à abertura da fachada",
+            },
+            {
+              src: "/img/engenharia/floripa/corte-de-piso-04.webp",
+              alt: "Vista ampla da frente de corte, com vários operadores e a laje já aberta",
+            },
+            {
+              src: "/img/engenharia/floripa/corte-de-piso-05.webp",
+              alt: "Operador recolhendo o material cortado junto ao pilar",
+            },
+            {
+              src: "/img/engenharia/floripa/corte-de-piso-06.webp",
+              alt: "Rompimento da laje com marreta, depois do corte da serra",
+            },
+          ],
+        },
+        {
+          titulo: "Escadarias dos novos andares",
+          texto:
+            "Caixas de escada dos andares novos: fechamento de vigas e pilares, forro e paredes em placa de gesso rosa — a placa RF, resistente ao fogo, que a caixa de escada exige — seguidos de textura e pintura.",
+          fotos: [
+            {
+              src: "/img/engenharia/floripa/escadarias-01.webp",
+              alt: "Caixa de escada com o forro em placa de gesso rosa executado e o corrimão instalado",
+            },
+            {
+              src: "/img/engenharia/floripa/escadarias-02.webp",
+              alt: "Escada vista de cima, com as paredes já acabadas e o forro em placa rosa",
+            },
+            {
+              src: "/img/engenharia/floripa/escadarias-03.webp",
+              alt: "Três operadores erguendo uma placa de gesso até o teto da escada",
+            },
+            {
+              src: "/img/engenharia/floripa/escadarias-04.webp",
+              alt: "Operador fixando a placa de gesso rosa na laje metálica, sobre cavalete",
+            },
+            {
+              src: "/img/engenharia/floripa/escadarias-05.webp",
+              alt: "Paredes da caixa de escada com a primeira demão, antes da textura",
+            },
+            {
+              src: "/img/engenharia/floripa/escadarias-06.webp",
+              alt: "Vãos de passagem enquadrados e paredes acabadas no andar novo",
+            },
+          ],
         },
         {
           titulo: "Forro, piso e pilares",
@@ -305,21 +434,470 @@ export const cases: CaseItem[] = [
         {
           titulo: "Halls de elevador",
           texto:
-            "Todos os halls de elevador do shopping foram executados pela casa, do porcelanato das paredes ao forro e à iluminação.",
-          fotoPendente: "Um hall de elevador pronto, mostrando o porcelanato",
+            "Todos os halls de elevador do shopping foram executados pela casa: gesso, textura, pintura e o porcelanato das paredes e do piso, com o friso escuro marcando o caminho até a porta.",
+          fotos: [
+            {
+              src: "/img/engenharia/floripa/halls-elevador-01.webp",
+              alt: "Hall de elevador pronto, com as portas metálicas e o friso escuro no piso",
+            },
+            {
+              src: "/img/engenharia/floripa/halls-elevador-02.webp",
+              alt: "Corredor de acesso ao hall, com o piso e a pintura novos",
+            },
+            {
+              src: "/img/engenharia/floripa/halls-elevador-03.webp",
+              alt: "Porta de elevador e parede acabada em textura clara",
+            },
+            {
+              src: "/img/engenharia/floripa/halls-elevador-04.webp",
+              alt: "Canto do hall com o forro e a iluminação embutida executados",
+            },
+          ],
         },
         {
-          titulo: "Pintura e restauração",
+          titulo: "Docas: paredes e teto em gesso",
           texto:
-            "Não é só pintura: é restauração de parede e de teto antes dela. Todas as pinturas desta reforma foram feitas pela equipe da casa.",
-          fotoPendente: "Parede ou teto restaurado, com o antes ao lado",
+            "A área de carga e descarga, que é a porta de serviço do shopping e trabalha o dia inteiro. Paredes e teto em gesso, posto de controle envidraçado, pintura e faixas de proteção nas quinas.",
+          fotos: [
+            {
+              src: "/img/engenharia/floripa/docas-01.webp",
+              alt: "Docas prontas, com o posto de controle envidraçado e as paredes pintadas",
+            },
+            {
+              src: "/img/engenharia/floripa/docas-02.webp",
+              alt: "Posto de controle das docas em operação, com o piso novo",
+            },
+            {
+              src: "/img/engenharia/floripa/docas-03.webp",
+              alt: "A mesma área durante a obra, com escada, cones e o balcão ainda sem acabamento",
+            },
+          ],
         },
         {
-          titulo: "Trabalho em altura",
+          titulo: "Refeitório dos lojistas",
+          texto:
+            "O espaço de descanso de quem trabalha nas lojas, refeito por inteiro: piso, forro, iluminação, pintura, a copa com bancada e pia e a marcenaria das mesas e bancos.",
+          fotos: [
+            {
+              src: "/img/engenharia/floripa/refeitorio-lojistas-01.webp",
+              alt: "Refeitório pronto, com mesas, bancos altos e jardineiras",
+            },
+            {
+              src: "/img/engenharia/floripa/refeitorio-lojistas-02.webp",
+              alt: "Copa do refeitório, com bancada, pia e ar-condicionado instalados",
+            },
+            {
+              src: "/img/engenharia/floripa/refeitorio-lojistas-03.webp",
+              alt: "Parede de destaque em cinza, com os quadros já montados e a escada do último retoque",
+            },
+            {
+              src: "/img/engenharia/floripa/refeitorio-lojistas-04.webp",
+              alt: "Mesas e banquetas sobre o porcelanato novo do refeitório",
+            },
+            {
+              src: "/img/engenharia/floripa/refeitorio-lojistas-05.webp",
+              alt: "O salão ainda vazio, depois do piso, do forro e da iluminação",
+            },
+            {
+              src: "/img/engenharia/floripa/refeitorio-lojistas-06.webp",
+              alt: "Canto do salão acabado, com a pintura branca e as luminárias embutidas",
+            },
+          ],
+        },
+        {
+          titulo: "Administração e escritórios",
+          texto:
+            "A área administrativa do shopping: autonivelante no contrapiso, piso vinílico, divisórias, pintura e as salas de reunião. Obra em andar que continua trabalhando — feita por partes, sala a sala.",
+          fotos: [
+            {
+              src: "/img/engenharia/floripa/administracao-01.webp",
+              alt: "Corredor da administração com o piso vinílico assentado",
+            },
+            {
+              src: "/img/engenharia/floripa/administracao-02.webp",
+              alt: "Área administrativa durante o acabamento, com a parede ainda em massa",
+            },
+            {
+              src: "/img/engenharia/floripa/administracao-03.webp",
+              alt: "Operador assentando as réguas do piso vinílico",
+            },
+            {
+              src: "/img/engenharia/floripa/administracao-04.webp",
+              alt: "Autonivelante aplicado no corredor, ainda fresco",
+            },
+            {
+              src: "/img/engenharia/floripa/administracao-05.webp",
+              alt: "Sala de reunião pronta, com mesas, cadeiras e as janelas em fita",
+            },
+            {
+              src: "/img/engenharia/floripa/administracao-06.webp",
+              alt: "A mesma sala de reunião pelo outro ângulo, com o piso escuro",
+            },
+          ],
+        },
+        {
+          titulo: "Cobertura e estrutura metálica",
+          texto:
+            "Tratamento e pintura da estrutura metálica do vão livre, em altura, sobre a área que horas depois recebe público. Pintura em aço é proteção, não acabamento: é ela que separa a estrutura da umidade.",
+          fotos: [
+            {
+              src: "/img/engenharia/obra-floripa-shopping-03.webp",
+              alt: "Estrutura metálica da cobertura repintada, vista de baixo",
+              posicao: "center 40%",
+            },
+          ],
+        },
+        {
+          titulo: "Marquise da entrada",
+          texto:
+            "Fechamento e impermeabilização da marquise envidraçada da entrada. Serviço em altura sobre a porta do shopping, com a manta aplicada por cima e o acabamento fechado por baixo.",
+          fotos: [
+            {
+              src: "/img/engenharia/floripa/marquise-01.webp",
+              alt: "Dois operadores instalando a placa de fechamento sob a marquise de vidro",
+            },
+            {
+              src: "/img/engenharia/floripa/marquise-02.webp",
+              alt: "Operador subindo a escada junto à fachada envidraçada da entrada",
+            },
+            {
+              src: "/img/engenharia/floripa/marquise-03.webp",
+              alt: "Manta de impermeabilização aplicada sobre a marquise",
+            },
+          ],
+        },
+        {
+          titulo: "Trabalho em altura e alpinismo industrial",
           texto:
             "Demolição, recuperação e pintura por acesso por corda e andaime, sobre área de público, no regime que a NR-35 exige — ancoragem definida com responsabilidade técnica, proteção da área abaixo e plano de resgate anterior ao início.",
-          fotoPendente:
-            "Operador em rapel ou em andaime dentro do shopping, com a área isolada",
+          fotos: [
+            {
+              src: "/img/engenharia/floripa/trabalho-em-altura-01.webp",
+              alt: "Operador em rapel descendo dentro do shopping, sobre o vão",
+            },
+            {
+              src: "/img/engenharia/floripa/trabalho-em-altura-02.webp",
+              alt: "Operador em cadeirinha trabalhando na parede interna, em altura",
+            },
+            {
+              src: "/img/engenharia/floripa/trabalho-em-altura-03.webp",
+              alt: "Acesso por corda na fachada externa, com o operador junto às janelas",
+            },
+            {
+              src: "/img/engenharia/floripa/trabalho-em-altura-04.webp",
+              alt: "Operador equipado com cinto, capacete e cordas, suspenso na fachada",
+            },
+            {
+              src: "/img/engenharia/floripa/trabalho-em-altura-05.webp",
+              alt: "Dois operadores em rapel na parede externa, com o morro ao fundo",
+            },
+            {
+              src: "/img/engenharia/floripa/trabalho-em-altura-06.webp",
+              alt: "Operador em corda dentro do pavimento em obra, junto às aberturas",
+            },
+          ],
+        },
+        {
+          titulo: "Recuperação das paredes externas",
+          texto:
+            "Recuperação de reboco e pintura das paredes externas do shopping, com plataforma articulada onde há espaço para a máquina e acesso por corda onde não há. A foto do reboco picotado é o estado em que a parede estava.",
+          fotos: [
+            {
+              src: "/img/engenharia/floripa/paredes-externas-01.webp",
+              alt: "Parede externa com o reboco solto já removido, e a plataforma articulada posicionada",
+            },
+            {
+              src: "/img/engenharia/floripa/paredes-externas-02.webp",
+              alt: "Operador na cesta da plataforma recuperando o reboco em altura",
+            },
+            {
+              src: "/img/engenharia/floripa/paredes-externas-03.webp",
+              alt: "A mesma parede com a recuperação adiantada e a superfície uniforme",
+            },
+            {
+              src: "/img/engenharia/floripa/paredes-externas-04.webp",
+              alt: "Acesso por corda na empena alta, ao lado do painel colorido",
+            },
+            {
+              src: "/img/engenharia/floripa/paredes-externas-05.webp",
+              alt: "Plataforma articulada alcançando o painel alto da parede externa",
+            },
+            {
+              src: "/img/engenharia/floripa/paredes-externas-06.webp",
+              alt: "Operador em corda pintando a faixa alta da parede externa",
+            },
+          ],
+        },
+        {
+          titulo: "Pintura e deck da L3",
+          texto:
+            "O último pavimento: pintura das paredes e das vigas em altura, tratamento da cobertura metálica e o deck de convivência entregue com os bancos, as mesas e as jardineiras montados.",
+          fotos: [
+            {
+              src: "/img/engenharia/floripa/pintura-l3-01.webp",
+              alt: "Deck da L3 pronto, com mesas de madeira, bancos e jardineiras",
+            },
+            {
+              src: "/img/engenharia/floripa/pintura-l3-02.webp",
+              alt: "Operador em corda pintando a viga alta, com o telhado metálico abaixo",
+            },
+            {
+              src: "/img/engenharia/floripa/pintura-l3-03.webp",
+              alt: "Vista da cobertura metálica e do andaime montado junto à fachada",
+            },
+            {
+              src: "/img/engenharia/floripa/pintura-l3-04.webp",
+              alt: "Dois operadores em corda na parede externa da L3",
+            },
+            {
+              src: "/img/engenharia/floripa/pintura-l3-05.webp",
+              alt: "Fachada externa do pavimento, vista da área de serviço",
+            },
+            {
+              src: "/img/engenharia/floripa/pintura-l3-06.webp",
+              alt: "Interior da L3 em obra, com a laje metálica aparente",
+            },
+          ],
+        },
+        {
+          titulo: "A placa do shopping",
+          texto:
+            "A placa com o nome do Floripa Shopping, na frente do empreendimento, foi executada pela Tridium — painéis e letreiro instalados por plataforma articulada, sobre a via de acesso em funcionamento.",
+          fotos: [
+            {
+              src: "/img/engenharia/floripa/placa-do-shopping-01.webp",
+              alt: "Fachada do Floripa Shopping com o logotipo e o letreiro instalados",
+            },
+            {
+              src: "/img/engenharia/floripa/placa-do-shopping-02.webp",
+              alt: "Plataforma articulada junto à fachada, com o logotipo já no lugar",
+            },
+            {
+              src: "/img/engenharia/floripa/placa-do-shopping-03.webp",
+              alt: "Duas plataformas trabalhando nos painéis da fachada, com a via isolada por cones",
+            },
+            {
+              src: "/img/engenharia/floripa/placa-do-shopping-04.webp",
+              alt: "Operador na cesta instalando o painel da fachada",
+            },
+            {
+              src: "/img/engenharia/floripa/placa-do-shopping-05.webp",
+              alt: "Painéis sendo posicionados na fachada envidraçada",
+            },
+          ],
+        },
+        {
+          titulo: "Vaga de carro elétrico",
+          texto:
+            "Do piso intertravado antigo ao posto de recarga pronto: demolição, nova laje, pintura epóxi verde, demarcação e sinalização. Uma frente curta que mostra a sequência inteira em fotos.",
+          fotos: [
+            {
+              src: "/img/engenharia/floripa/vaga-carro-eletrico-01.webp",
+              alt: "Vaga de recarga pronta, com piso epóxi verde, faixas amarelas e sinalização",
+            },
+            {
+              src: "/img/engenharia/floripa/vaga-carro-eletrico-02.webp",
+              alt: "Piso intertravado removido e o entulho amontoado, no início da frente",
+            },
+            {
+              src: "/img/engenharia/floripa/vaga-carro-eletrico-03.webp",
+              alt: "Área isolada e limpa, com a base preparada para a nova laje",
+            },
+            {
+              src: "/img/engenharia/floripa/vaga-carro-eletrico-04.webp",
+              alt: "Operador sarrafeando o concreto fresco da nova laje",
+            },
+            {
+              src: "/img/engenharia/floripa/vaga-carro-eletrico-05.webp",
+              alt: "Aplicação do fundo antes da pintura epóxi, com a área protegida",
+            },
+            {
+              src: "/img/engenharia/floripa/vaga-carro-eletrico-06.webp",
+              alt: "Montagem da estrutura e da sinalização do ponto de recarga",
+            },
+          ],
+        },
+        {
+          titulo: "Estacionamento: muretas, pintura e demarcação",
+          texto:
+            "Construção e demolição de muretas, pintura de pilares e paredes, faixas de proteção e demarcação do piso. É o serviço que mais se repete num shopping, porque o estacionamento desgasta rápido e é a primeira coisa que o cliente vê.",
+          fotos: [
+            {
+              src: "/img/engenharia/floripa/estacionamento-01.webp",
+              alt: "Vaga pronta, com a seta amarela, os pilares pintados e a mureta acabada",
+            },
+            {
+              src: "/img/engenharia/floripa/estacionamento-02.webp",
+              alt: "Mureta nova em bloco construída junto à cancela",
+            },
+            {
+              src: "/img/engenharia/floripa/estacionamento-03.webp",
+              alt: "Parede e pilar recém-pintados, com o material do serviço ainda no local",
+            },
+            {
+              src: "/img/engenharia/floripa/estacionamento-04.webp",
+              alt: "Operador pintando o meio-fio ao lado do passeio intertravado",
+            },
+            {
+              src: "/img/engenharia/floripa/estacionamento-05.webp",
+              alt: "Mureta de proteção com as faixas amarela e preta, junto ao vidro da academia",
+            },
+            {
+              src: "/img/engenharia/floripa/estacionamento-06.webp",
+              alt: "Operador aplicando a tinta amarela no meio-fio do estacionamento",
+            },
+          ],
+        },
+        {
+          titulo: "Elevador de carga",
+          texto:
+            "Obra no poço e no patamar do elevador de carga, com a demarcação de segurança no piso. Equipamento de serviço que o shopping usa todos os dias, liberado de volta à operação a cada etapa.",
+          fotos: [
+            {
+              src: "/img/engenharia/floripa/elevador-de-carga-01.webp",
+              alt: "Operador trabalhando no patamar do elevador de carga, com o portão amarelo aberto",
+            },
+            {
+              src: "/img/engenharia/floripa/elevador-de-carga-02.webp",
+              alt: "Demarcação amarela concluída no piso em frente ao elevador",
+            },
+          ],
+        },
+        {
+          titulo: "Faculdade dentro do shopping",
+          quando: "2018",
+          texto:
+            "Quatro mil metros quadrados construídos do zero para o campus da UNIAVAN — Rede Avantis —, a primeira instituição de ensino superior de Florianópolis a funcionar dentro de um shopping. Salas, laboratórios, divisórias de vidro, forro, pisos e toda a infraestrutura, no mesmo regime noturno das demais obras.",
+          fotos: [
+            {
+              src: "/img/engenharia/floripa/faculdade-01.webp",
+              alt: "Laboratório pronto, com bancadas pretas, banquetas e tela de projeção",
+            },
+            {
+              src: "/img/engenharia/floripa/faculdade-02.webp",
+              alt: "Sala de aula entregue, com piso em hexágonos verdes e mobiliário colorido",
+            },
+            {
+              src: "/img/engenharia/floripa/faculdade-03.webp",
+              alt: "Sala com divisórias de vidro instaladas, na montagem final",
+            },
+            {
+              src: "/img/engenharia/floripa/faculdade-04.webp",
+              alt: "Circulação interna do campus, com as portas de vidro e as divisórias novas",
+            },
+            {
+              src: "/img/engenharia/floripa/faculdade-05.webp",
+              alt: "Ambiente acabado e ainda vazio, com piso claro e teto técnico aparente",
+            },
+          ],
+        },
+        {
+          titulo: "Posto de passaportes da Polícia Federal",
+          texto:
+            "Todo o interior do posto de emissão de passaportes — guichês, divisórias, forro, iluminação, piso e pintura. Exceto o ACM e as letras da fachada, o que se vê ali foi executado pela casa.",
+          fotos: [
+            {
+              src: "/img/engenharia/floripa/policia-federal-01.webp",
+              alt: "Fachada do posto de emissão de passaportes, com o letreiro e a entrada de vidro",
+            },
+            {
+              src: "/img/engenharia/floripa/policia-federal-02.webp",
+              alt: "Linha de guichês de atendimento pronta, com as divisórias e o piso novos",
+            },
+            {
+              src: "/img/engenharia/floripa/policia-federal-03.webp",
+              alt: "Guichês vistos de dentro, com os postos de atendimento numerados",
+            },
+            {
+              src: "/img/engenharia/floripa/policia-federal-04.webp",
+              alt: "Área interna de trabalho, com bancadas corridas e equipamentos instalados",
+            },
+            {
+              src: "/img/engenharia/floripa/policia-federal-05.webp",
+              alt: "A mesma área durante a obra, com o mobiliário protegido por lona e a equipe trabalhando",
+            },
+          ],
+        },
+        {
+          titulo: "Academia",
+          texto:
+            "Da laje nua à academia funcionando: alvenaria, forro, instalações, piso e pintura, entregue pronta para a montagem dos equipamentos. As quatro fotos são a mesma área em quatro momentos.",
+          fotos: [
+            {
+              src: "/img/engenharia/floripa/academia-01.webp",
+              alt: "Academia em funcionamento, com os equipamentos montados sobre o piso novo",
+            },
+            {
+              src: "/img/engenharia/floripa/academia-02.webp",
+              alt: "Sala pronta e ainda vazia, com espelhos e o vidro para o estacionamento",
+            },
+            {
+              src: "/img/engenharia/floripa/academia-03.webp",
+              alt: "Salão com o piso assentado e os últimos materiais no chão",
+            },
+            {
+              src: "/img/engenharia/floripa/academia-04.webp",
+              alt: "O mesmo espaço no começo: laje nua, andaime e tambor de material",
+            },
+          ],
+        },
+        {
+          titulo: "Pista de skate",
+          texto:
+            "Pista de skate coberta construída dentro do empreendimento: estrutura e revestimento das rampas, tratamento acústico do forro, bancada, pintura e o piso de madeira sobre as curvas.",
+          fotos: [
+            {
+              src: "/img/engenharia/floripa/pista-de-skate-01.webp",
+              alt: "Pista pronta, com as rampas coloridas e o forro acústico instalado",
+            },
+            {
+              src: "/img/engenharia/floripa/pista-de-skate-02.webp",
+              alt: "Espaço em obra, com a madeira das rampas separada no chão",
+            },
+            {
+              src: "/img/engenharia/floripa/pista-de-skate-03.webp",
+              alt: "Operadores pintando o grafismo azul na parede, sobre andaime",
+            },
+            {
+              src: "/img/engenharia/floripa/pista-de-skate-04.webp",
+              alt: "Bancada em construção ao lado da pista, com as paredes já pintadas",
+            },
+            {
+              src: "/img/engenharia/floripa/pista-de-skate-05.webp",
+              alt: "Assentamento do piso de madeira sobre a estrutura da rampa",
+            },
+          ],
+        },
+        {
+          titulo: "Lojas e espaços entregues",
+          texto:
+            "Uma cafeteria, uma papelaria, a área de entrada do cinema e intervenções em boa parte das lojas do shopping, entre elas Centauro, Riachuelo e C&A. Loja é obra de prazo curto: entra depois que o shopping fecha e devolve o ponto pronto.",
+          fotos: [
+            {
+              src: "/img/engenharia/floripa/lojas-01.webp",
+              alt: "Cafeteria pronta, com forro de madeira, balcões e jardineiras",
+            },
+            {
+              src: "/img/engenharia/floripa/lojas-02.webp",
+              alt: "A mesma cafeteria pelo outro ângulo, com a iluminação já instalada",
+            },
+            {
+              src: "/img/engenharia/floripa/lojas-03.webp",
+              alt: "Loja entregue, com piso e revestimento claros assentados",
+            },
+            {
+              src: "/img/engenharia/floripa/lojas-04.webp",
+              alt: "A mesma loja durante a troca de piso, com o contrapiso preparado",
+            },
+            {
+              src: "/img/engenharia/floripa/lojas-05.webp",
+              alt: "Hall de entrada do cinema pronto, com o piso polido e a sinalização",
+            },
+            {
+              src: "/img/engenharia/floripa/lojas-06.webp",
+              alt: "Pintura do hall do cinema em andamento, com o mobiliário protegido",
+            },
+          ],
         },
         {
           titulo: "Decoração de Natal",
@@ -327,24 +905,6 @@ export const cases: CaseItem[] = [
             "A montagem da decoração natalina do shopping é feita pela Tridium e se repete todo ano. Trabalho em altura, com prazo curto e sobre área de público, no período de maior movimento do calendário.",
           fotoPendente:
             "A decoração de Natal montada — guirlandas e os elementos do centro",
-        },
-        {
-          titulo: "Faculdade dentro do shopping",
-          texto:
-            "Quatro mil metros quadrados construídos dentro do empreendimento, do zero, no mesmo regime das demais obras. [A CONFIRMAR o nome da instituição]",
-          fotoPendente: "A faculdade pronta: recepção, corredor ou sala",
-        },
-        {
-          titulo: "Lojas e espaços",
-          texto:
-            "A unidade de emissão de passaportes da Polícia Federal — todo o interior, exceto o ACM e as letras —, uma cafeteria, um órgão público de fiscalização com 2.000 m² e intervenções em boa parte das lojas, entre elas Centauro, Riachuelo e C&A.",
-          fotoPendente: "Uma das lojas entregues, com o acabamento pronto",
-        },
-        {
-          titulo: "A placa do shopping",
-          texto:
-            "A placa com o nome do Floripa Shopping, na frente do empreendimento, foi executada pela Tridium.",
-          fotoPendente: "A placa com o nome do shopping, vista da rua",
         },
       ],
       secoes: [

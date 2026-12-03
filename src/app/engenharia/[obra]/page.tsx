@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { CarrosselCapa } from "@/components/CarrosselCapa";
-import type { FotoCard } from "@/components/CarrosselFotos";
+import { CarrosselFotos, type FotoCard } from "@/components/CarrosselFotos";
 import { FotoPendente } from "@/components/FotoPendente";
 import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/Reveal";
@@ -368,6 +368,9 @@ export default async function ObraPage({
 
 function Frente({ frente }: { frente: FrenteDeObra }) {
   const par = frente.antes && frente.depois;
+  /* `fotos` é o caminho novo; `foto` continua valendo para as frentes de
+     outras obras, que têm uma imagem só. */
+  const galeria = frente.fotos ?? (frente.foto ? [frente.foto] : []);
 
   return (
     <article>
@@ -376,21 +379,17 @@ function Frente({ frente }: { frente: FrenteDeObra }) {
           <Lado foto={frente.antes!} rotulo="Antes" />
           <Lado foto={frente.depois!} rotulo="Depois" />
         </div>
-      ) : frente.foto ? (
-        <div className="relative aspect-[4/3] overflow-hidden bg-inset">
-          <Image
-            src={frente.foto.src}
-            alt={frente.foto.alt ?? frente.titulo}
-            fill
-            sizes="(min-width: 1024px) 23rem, (min-width: 640px) 45vw, 100vw"
-            className="object-cover"
-            style={
-              frente.foto.posicao
-                ? { objectPosition: frente.foto.posicao }
-                : undefined
-            }
-          />
-        </div>
+      ) : galeria.length > 0 ? (
+        /* UMA FOTO OU SEIS, o mesmo componente. Com uma só, o carrossel não
+           desenha seta nem contador — fica idêntico à imagem sozinha que
+           estava aqui antes. `sobDemanda` é o que impede esta página, com
+           mais de cem fotos, de baixar todas ao rolar. */
+        <CarrosselFotos
+          fotos={galeria}
+          sobDemanda
+          className="aspect-[4/3]"
+          tamanhos="(min-width: 1024px) 23rem, (min-width: 640px) 45vw, 100vw"
+        />
       ) : (
         <FotoPendente
           className="aspect-[4/3]"

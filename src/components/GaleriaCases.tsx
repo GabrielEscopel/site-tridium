@@ -96,6 +96,14 @@ export interface FrenteDeObra {
   /** Marco no tempo, quando a frente tiver um: "2019". */
   quando?: string;
   foto?: FotoCard;
+  /** Até seis fotos da mesma frente, em carrossel. Vence `foto` quando as
+      duas existem.
+
+      SEIS É O TETO POR DECISÃO DO CLIENTE, e é um bom teto: a partir daí a
+      pessoa para de folhear e a página só engorda. A ordem importa — a
+      primeira é a que aparece na grade, então ela é a mais legível, não
+      necessariamente a primeira no tempo. */
+  fotos?: readonly FotoCard[];
   /** O que precisa ser fotografado, enquanto não houver foto. */
   fotoPendente?: string;
   antes?: FotoCard;
