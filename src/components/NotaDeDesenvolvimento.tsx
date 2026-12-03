@@ -20,12 +20,18 @@
    não houver servidor.
    ============================================================================= */
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
+  enderecoDoEnvio,
+  gravarDestino,
+  LIMITE_DO_WHATSAPP,
+  lerDestino,
   textoDasObservacoes,
   useObservacoes,
+  type Destino,
   type Observacao,
 } from "@/lib/observacoesPlataforma";
+import { useDitado } from "@/lib/ditado";
 
 export function NotaDeDesenvolvimento({
   local,
@@ -93,6 +99,18 @@ export function NotaDeDesenvolvimento({
         className="mt-2 w-full resize-y rounded-lg border border-[color:var(--cart-campo-linha)] bg-[color:var(--cart-campo)] px-3 py-2 text-sm text-[color:var(--cart-preco)] placeholder:text-[color:var(--ink-faint)]"
       />
 
+      {/* FALAR EM VEZ DE DIGITAR. É o mesmo ditado das cláusulas do módulo
+          14 — a observação de desenvolvimento costuma sair enquanto a pessoa
+          olha a tela e pensa em voz alta, e digitar interrompe o raciocínio.
+
+          O texto ditado é ACRESCENTADO ao que já está escrito, nunca
+          substitui: quem dita depois de digitar quer completar. */}
+      <Microfone
+        aoTranscrever={(frase) =>
+          setTexto((atual) => (atual ? `${atual} ${frase}` : frase))
+        }
+      />
+
       <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
         <button
           type="button"
@@ -125,6 +143,67 @@ export function NotaDeDesenvolvimento({
         )}
       </div>
     </div>
+  );
+}
+
+/* O microfone, com o aviso ao lado. O aviso não é zelo excessivo: no Chrome
+   o reconhecimento acontece em servidor do Google, e quem fala precisa saber
+   que a voz sai da máquina. Onde a API não existe — Firefox — o bloco
+   inteiro não aparece, em vez de aparecer e falhar no clique. */
+function Microfone({
+  aoTranscrever,
+}: {
+  aoTranscrever: (frase: string) => void;
+}) {
+  const { suportado, ouvindo, erro, alternar } = useDitado(aoTranscrever);
+
+  if (!suportado) return null;
+
+  return (
+    <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+      <button
+        type="button"
+        onClick={alternar}
+        aria-pressed={ouvindo}
+        className={`flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors duration-200 ${
+          ouvindo
+            ? "border-[color:var(--cart-acao)] bg-[color:var(--cart-acao)] text-[color:var(--cart-acao-ink)]"
+            : "border-[color:var(--cart-campo-linha)] text-[color:var(--cart-preco)] hover:border-[color:var(--cart-titulo)]"
+        }`}
+      >
+        <IconeMicrofone />
+        {ouvindo ? "Ouvindo — toque para parar" : "Ditar"}
+      </button>
+
+      <span className="text-[0.6875rem] leading-snug text-[color:var(--ink-faint)]">
+        O que você falar é transcrito fora do computador.
+      </span>
+
+      {erro && (
+        <span className="text-[0.6875rem] text-[color:var(--cart-preco)]">
+          {erro}
+        </span>
+      )}
+    </div>
+  );
+}
+
+function IconeMicrofone() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className="h-3.5 w-3.5"
+    >
+      <rect x="9" y="2" width="6" height="12" rx="3" />
+      <path d="M5 11a7 7 0 0 0 14 0" />
+      <path d="M12 18v4" />
+    </svg>
   );
 }
 
@@ -206,7 +285,9 @@ export function PainelDeObservacoes() {
             ))}
           </ul>
 
-          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[color:var(--cart-card-linha)] pt-3">
+          <Envio texto={textoDasObservacoes(todas)} />
+
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[color:var(--cart-card-linha)] pt-3">
             <button
               type="button"
               onClick={() => void copiar()}
@@ -232,6 +313,130 @@ export function PainelDeObservacoes() {
           <IconeLapis />
           {todas.length} {todas.length === 1 ? "observação" : "observações"}
         </button>
+      )}
+    </div>
+  );
+}
+
+/* -----------------------------------------------------------------------------
+   O ENVIO
+   -----------------------------------------------------------------------------
+   Onde a pergunta "e agora, para onde vai?" é respondida na própria tela.
+
+   NÃO ENVIA SOZINHO, e a tela diz isso: abre o WhatsApp ou o e-mail com o
+   texto montado e quem aperta enviar é a pessoa. Sem servidor, é o mais
+   perto de um canal que dá para ter — e é um clique em vez de copiar, abrir
+   o aplicativo, achar a conversa e colar.
+   ----------------------------------------------------------------------------- */
+
+function Envio({ texto }: { texto: string }) {
+  const [destino, setDestino] = useState<Destino | null>(null);
+  const [editando, setEditando] = useState(false);
+  const [tipo, setTipo] = useState<"whatsapp" | "email">("whatsapp");
+  const [valor, setValor] = useState("");
+
+  useEffect(() => {
+    const d = lerDestino();
+    setDestino(d);
+    if (d) {
+      setTipo(d.tipo);
+      setValor(d.valor);
+    }
+  }, []);
+
+  const salvar = () => {
+    const limpo = valor.trim();
+    const novo = limpo ? { tipo, valor: limpo } : null;
+    gravarDestino(novo);
+    setDestino(novo);
+    setEditando(false);
+  };
+
+  const longoDemais =
+    destino?.tipo === "whatsapp" && texto.length > LIMITE_DO_WHATSAPP;
+
+  if (!destino || editando) {
+    return (
+      <div className="mt-4 rounded-xl border border-dashed border-[color:var(--cart-campo-linha)] p-3">
+        <p className="t-label font-bold text-[color:var(--cart-titulo)]">
+          Mandar para
+        </p>
+        <p className="mt-1 text-xs leading-snug text-[color:var(--ink-faint)]">
+          O contato de quem desenvolve. Fica guardado neste navegador e você
+          só preenche uma vez.
+        </p>
+
+        <div className="mt-2.5 flex flex-wrap gap-2">
+          <select
+            value={tipo}
+            onChange={(e) => setTipo(e.target.value as "whatsapp" | "email")}
+            aria-label="Como mandar"
+            className="rounded-lg border border-[color:var(--cart-campo-linha)] bg-[color:var(--cart-campo)] px-2.5 py-2 text-sm text-[color:var(--cart-preco)]"
+          >
+            <option value="whatsapp">WhatsApp</option>
+            <option value="email">E-mail</option>
+          </select>
+          <input
+            type="text"
+            value={valor}
+            onChange={(e) => setValor(e.target.value)}
+            placeholder={
+              tipo === "whatsapp" ? "(48) 9 9999-9999" : "nome@exemplo.com"
+            }
+            aria-label="Contato de quem desenvolve"
+            className="min-w-0 flex-1 rounded-lg border border-[color:var(--cart-campo-linha)] bg-[color:var(--cart-campo)] px-3 py-2 text-sm text-[color:var(--cart-preco)] placeholder:text-[color:var(--ink-faint)]"
+          />
+          <button
+            type="button"
+            onClick={salvar}
+            className="rounded-lg bg-[color:var(--cart-acao)] px-3.5 py-2 text-xs font-bold text-[color:var(--cart-acao-ink)] transition-opacity duration-200 hover:opacity-90"
+          >
+            Guardar
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="mt-4 border-t border-[color:var(--cart-card-linha)] pt-3">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <a
+          href={enderecoDoEnvio(destino, texto)}
+          target={destino.tipo === "whatsapp" ? "_blank" : undefined}
+          rel="noopener noreferrer"
+          className="rounded-lg bg-[color:var(--cart-acao)] px-3.5 py-2 text-xs font-bold text-[color:var(--cart-acao-ink)] no-underline transition-opacity duration-200 hover:opacity-90"
+        >
+          {destino.tipo === "whatsapp"
+            ? "Abrir no WhatsApp"
+            : "Abrir no e-mail"}
+        </a>
+        <span className="text-xs text-[color:var(--ink-faint)]">
+          {destino.valor}
+        </span>
+        <button
+          type="button"
+          onClick={() => setEditando(true)}
+          className="text-xs text-[color:var(--ink-faint)] underline underline-offset-4 transition-colors duration-200 hover:text-[color:var(--cart-preco)]"
+        >
+          Trocar
+        </button>
+      </div>
+
+      <p className="mt-2 text-[0.6875rem] leading-snug text-[color:var(--ink-faint)]">
+        Abre a conversa com o texto já escrito. Quem aperta enviar é você —
+        nada sai daqui sozinho.
+      </p>
+
+      {longoDemais && (
+        <p className="mt-2 rounded-lg bg-[color:var(--cart-caixa)] px-3 py-2 text-xs leading-snug text-[color:var(--cart-ficha)]">
+          <strong className="text-[color:var(--cart-preco)]">
+            São muitas observações para o WhatsApp.
+          </strong>{" "}
+          O endereço pode ser cortado e você mandaria só metade. Use
+          &ldquo;Copiar todas&rdquo; e cole na conversa, ou troque para
+          e-mail.
+        </p>
       )}
     </div>
   );

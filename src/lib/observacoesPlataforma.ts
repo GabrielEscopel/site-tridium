@@ -126,6 +126,78 @@ export function useObservacoes() {
   return { pronto, observacao, anotar, todas, limpar };
 }
 
+/* -----------------------------------------------------------------------------
+   PARA ONDE AS OBSERVAÇÕES VÃO
+   -----------------------------------------------------------------------------
+   Esta é a pergunta que o campo sozinho não responde: escrevi, e agora?
+
+   Enquanto não houver servidor, o painel não ENVIA nada — ele abre o
+   WhatsApp ou o e-mail com o texto já montado, e quem aperta "enviar" é a
+   pessoa. A diferença entre isso e o copiar e colar é um clique, mas é
+   também a diferença entre um canal que se usa e um que se esquece.
+
+   O DESTINO SE GUARDA UMA VEZ, aqui no navegador. Não vem escrito no código
+   porque é o contato de quem desenvolve, muda de projeto para projeto, e
+   número de telefone de pessoa não entra em arquivo público.
+   ----------------------------------------------------------------------------- */
+
+const CHAVE_DESTINO = "tridium:plataforma:destino-observacoes";
+
+export interface Destino {
+  tipo: "whatsapp" | "email";
+  valor: string;
+}
+
+export function lerDestino(): Destino | null {
+  try {
+    const cru = window.localStorage.getItem(CHAVE_DESTINO);
+    if (!cru) return null;
+    const d: unknown = JSON.parse(cru);
+    if (
+      typeof d === "object" &&
+      d !== null &&
+      typeof (d as Destino).valor === "string" &&
+      ((d as Destino).tipo === "whatsapp" || (d as Destino).tipo === "email")
+    ) {
+      return d as Destino;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+export function gravarDestino(d: Destino | null) {
+  try {
+    if (d) window.localStorage.setItem(CHAVE_DESTINO, JSON.stringify(d));
+    else window.localStorage.removeItem(CHAVE_DESTINO);
+  } catch {
+    /* Vale enquanto a aba viver. */
+  }
+}
+
+/** O endereço que abre a conversa ou o e-mail com o texto já dentro.
+ *
+ *  ⚠ O WHATSAPP TEM LIMITE DE ENDEREÇO. Texto muito longo é cortado pelo
+ *  navegador sem avisar, e a pessoa manda metade do recado achando que
+ *  mandou tudo. Acima de 1.500 caracteres a tela passa a recomendar o
+ *  e-mail, que não tem esse teto na prática. */
+export function enderecoDoEnvio(destino: Destino, texto: string): string {
+  if (destino.tipo === "whatsapp") {
+    const digitos = destino.valor.replace(/\D/g, "");
+    const numero = digitos.startsWith("55") ? digitos : `55${digitos}`;
+    return `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
+  }
+  const assunto = encodeURIComponent(
+    "Observações de desenvolvimento — painel do corretor"
+  );
+  return `mailto:${destino.valor}?subject=${assunto}&body=${encodeURIComponent(texto)}`;
+}
+
+/** Acima disto o endereço do WhatsApp fica longo demais e corre risco de
+    ser cortado pelo navegador. */
+export const LIMITE_DO_WHATSAPP = 1500;
+
 /** O texto para colar numa mensagem. É o caminho da observação até quem
     programa enquanto não houver servidor. */
 export function textoDasObservacoes(lista: readonly Observacao[]): string {
