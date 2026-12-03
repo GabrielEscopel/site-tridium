@@ -47,6 +47,10 @@ import {
 } from "@/content/corretor";
 import { formatarPreco, imoveis, type Imovel } from "@/content/imobiliaria";
 import { marcas } from "@/content/site";
+import {
+  NotaDeDesenvolvimento,
+  PainelDeObservacoes,
+} from "./NotaDeDesenvolvimento";
 import { useMetasCorretor } from "@/lib/metasCorretor";
 import { useSessaoCorretor } from "@/lib/sessaoCorretor";
 import {
@@ -193,6 +197,8 @@ export function AreaGestao() {
           </div>
         </div>
       </main>
+
+      <PainelDeObservacoes />
     </div>
   );
 }
@@ -296,7 +302,14 @@ function Monitor({ gestao }: { gestao: GestaoHook }) {
         })}
       </div>
 
-      <div className="mt-5">
+      <div className="mt-4 flex justify-end">
+        <NotaDeDesenvolvimento
+          local={`gestao/monitor/${aba}`}
+          rotulo={`Gestão › ${abas.find((a) => a.chave === aba)?.rotulo ?? aba}`}
+        />
+      </div>
+
+      <div className="mt-1">
         {aba === "agenciamentos" && <Agenciamentos gestao={gestao} />}
         {aba === "captacoes" && <Captacoes gestao={gestao} />}
         {aba === "investidores" && <Investidores gestao={gestao} />}
@@ -1712,9 +1725,12 @@ function Semana({
         <h2 className="t-label font-bold text-[color:var(--cart-titulo)]">
           Segunda a domingo
         </h2>
-        <p className="text-xs text-[color:var(--ink-faint)]">
-          Rotina da casa e os seus compromissos
-        </p>
+        <div className="flex items-center gap-3">
+          <p className="text-xs text-[color:var(--ink-faint)]">
+            Rotina da casa e os seus compromissos
+          </p>
+          <NotaDeDesenvolvimento local="gestao/semana" rotulo="Gestão › A semana" />
+        </div>
       </div>
 
       <ol className="mt-5 space-y-3">
@@ -2210,6 +2226,11 @@ function Fechamento({
           </p>
         </div>
 
+        <NotaDeDesenvolvimento
+          local="gestao/fechamento"
+          rotulo="Gestão › Fechamento da semana"
+        />
+
         <button
           type="button"
           onClick={() => void copiar()}
@@ -2253,9 +2274,12 @@ function Metas({
 
   return (
     <section className="rounded-2xl border border-[color:var(--cart-card-linha)] bg-[color:var(--cart-card)] p-5 shadow-[var(--cart-sombra)]">
-      <h2 className="t-label font-bold text-[color:var(--cart-titulo)]">
-        Metas
-      </h2>
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="t-label font-bold text-[color:var(--cart-titulo)]">
+          Metas
+        </h2>
+        <NotaDeDesenvolvimento local="gestao/metas" rotulo="Gestão › Metas" />
+      </div>
 
       <ul className="mt-4 space-y-5">
         {metas.map((m) => {
@@ -2371,9 +2395,15 @@ function Premiacoes({
 }) {
   return (
     <section className="rounded-2xl border border-[color:var(--cart-card-linha)] bg-[color:var(--cart-card)] p-5 shadow-[var(--cart-sombra)]">
-      <h2 className="t-label font-bold text-[color:var(--cart-titulo)]">
-        Premiações
-      </h2>
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="t-label font-bold text-[color:var(--cart-titulo)]">
+          Premiações
+        </h2>
+        <NotaDeDesenvolvimento
+          local="gestao/premiacoes"
+          rotulo="Gestão › Premiações"
+        />
+      </div>
 
       <ul className="mt-4 space-y-4">
         {premiacoesDaCasa.map((p) => (
@@ -2535,7 +2565,11 @@ function Ficha({ perfil }: { perfil: PerfilCorretor }) {
           ninguém e podia espalhar os campos; agora ela ocupa 22rem ao lado
           do monitoramento, e em três colunas os rótulos — "VENCIMENTO DO
           REGISTRO" em caixa-alta espaçada — não cabiam numa linha. */}
-      <dl className="mt-5 grid gap-x-6 gap-y-4 border-t border-[color:var(--cart-card-linha)] pt-4 sm:grid-cols-2">
+      <div className="mt-4 flex justify-end">
+        <NotaDeDesenvolvimento local="gestao/ficha" rotulo="Gestão › Ficha do corretor" />
+      </div>
+
+      <dl className="mt-1 grid gap-x-6 gap-y-4 border-t border-[color:var(--cart-card-linha)] pt-4 sm:grid-cols-2">
         <Campo rotulo="CRECI" pendente={pendente(perfil.creci)}>
           {pendente(perfil.creci) ? "A preencher" : perfil.creci}
         </Campo>

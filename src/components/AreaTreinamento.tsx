@@ -40,6 +40,10 @@ import { useSessaoCorretor } from "@/lib/sessaoCorretor";
 import { useAnotacoesContrato } from "@/lib/anotacoesContrato";
 import { useDitado } from "@/lib/ditado";
 import { iconeDaCategoria } from "./IconesImovel";
+import {
+  NotaDeDesenvolvimento,
+  PainelDeObservacoes,
+} from "./NotaDeDesenvolvimento";
 
 /* -----------------------------------------------------------------------------
    LINK DIRETO PARA UMA AULA
@@ -247,6 +251,8 @@ export function AreaTreinamento() {
           />
         </div>
       </div>
+
+      <PainelDeObservacoes />
     </div>
   );
 }
@@ -404,7 +410,14 @@ function Perfil({
         </div>
       </div>
 
-      <dl className="mt-6 space-y-5 border-t border-[color:var(--cart-card-linha)] pt-5">
+      <div className="mt-5 flex justify-end">
+        <NotaDeDesenvolvimento
+          local="treinamento/perfil"
+          rotulo="Treinamento › Cartão do corretor"
+        />
+      </div>
+
+      <dl className="mt-1 space-y-5 border-t border-[color:var(--cart-card-linha)] pt-5">
         <Campo rotulo="CRECI" pendente={pendente(perfil.creci)}>
           {pendente(perfil.creci) ? "A preencher" : perfil.creci}
         </Campo>
@@ -714,9 +727,15 @@ function Modulo({
             <p className="font-mono text-[0.6875rem] font-bold tracking-[0.12em] text-[color:var(--cart-titulo)]">
               MÓDULO {modulo.numero} DE {procedimentos.length}
             </p>
-            <h2 className="t-display-tight fs-bloco mt-2 text-[color:var(--ink)]">
-              {modulo.titulo}
-            </h2>
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
+              <h2 className="t-display-tight fs-bloco text-[color:var(--ink)]">
+                {modulo.titulo}
+              </h2>
+              <NotaDeDesenvolvimento
+                local={`treinamento/modulo/${modulo.chave}`}
+                rotulo={`Treinamento › Módulo ${modulo.numero} ${modulo.titulo}`}
+              />
+            </div>
             {/* 48ch, nao 62ch. A medida de 62 vinha de quando o resumo tinha
                 o cartao inteiro; ao lado da foto, numa coluna que ja e
                 estreita, a linha longa fazia o bloco parecer uma parede.
@@ -1006,15 +1025,29 @@ function Aula({
             </div>
           )}
 
-          {!concluida && (
-            <button
-              type="button"
-              onClick={aoConcluir}
-              className="mt-6 rounded-xl border border-[color:var(--cart-campo-linha)] px-5 py-2.5 text-sm font-semibold text-[color:var(--cart-preco)] transition-colors duration-200 hover:bg-[color:var(--cart-caixa)]"
-            >
-              Marcar aula como concluída
-            </button>
-          )}
+          {/* O rodape da aula: concluir e, ao lado, o lapis de
+              desenvolvimento. Dentro da aula aberta, e nao na linha
+              fechada, porque e lendo a materia que se percebe o que falta
+              nela — e porque oitenta e cinco lapis na lista fechada
+              poluiriam a trilha inteira. */}
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+            {!concluida ? (
+              <button
+                type="button"
+                onClick={aoConcluir}
+                className="rounded-xl border border-[color:var(--cart-campo-linha)] px-5 py-2.5 text-sm font-semibold text-[color:var(--cart-preco)] transition-colors duration-200 hover:bg-[color:var(--cart-caixa)]"
+              >
+                Marcar aula como concluída
+              </button>
+            ) : (
+              <span />
+            )}
+
+            <NotaDeDesenvolvimento
+              local={`treinamento/aula/${topico.chave}`}
+              rotulo={`Treinamento › Aula: ${topico.titulo}`}
+            />
+          </div>
         </div>
       )}
     </li>
