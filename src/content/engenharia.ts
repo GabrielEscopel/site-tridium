@@ -264,10 +264,16 @@ export const cases: CaseItem[] = [
          corte que mude o que está na cena. Muitas são de celular em obra
          noturna, e vinham escuras demais para ler.
 
-         AINDA SEM FOTO: as claraboias, o corredor do retrofit geral e a
-         decoração de Natal. Ficam com o painel de pendente, que diz o que
-         falta fotografar. Foto de banco aqui seria mentira: esta página vai
-         para administração de shopping. */
+         SÓ ENTRA FRENTE COM FOTO. Três serviços reais — as seis
+         claraboias, o retrofit de forro, piso e pilares, e a decoração de
+         Natal — não têm registro no arquivo. Ficavam aqui como painel de
+         pendente, e três buracos verdes numa grade de fotos faziam a
+         página parecer inacabada justamente para quem ela quer convencer.
+         O que eles contam está preservado na seção "O que as fotos não
+         pegaram", logo abaixo da grade: o fato continua na página, só
+         deixou de ocupar espaço de imagem que não existe.
+
+         Se as fotos aparecerem, voltam a ser frentes. */
       frentes: [
         {
           titulo: "Fachada de vidro",
@@ -356,13 +362,6 @@ export const cases: CaseItem[] = [
           ],
         },
         {
-          titulo: "Seis claraboias",
-          texto:
-            "A praça recebia luz natural por seis claraboias. As seis foram serradas e cortadas à noite, com profissional protegendo o shopping embaixo durante todo o serviço, e os vãos concretados para o forro fechar no dia seguinte.",
-          fotoPendente:
-            "O teto da praça depois do fechamento, onde ficavam as claraboias",
-        },
-        {
           titulo: "Corte de concreto e demolição de piso",
           texto:
             "Serra de piso, marreta e rompedor, de madrugada, com o entulho retirado antes da abertura. Corte de concreto é o serviço mais barulhento e mais sujo da obra — é por isso que ele acontece quando não há ninguém no shopping.",
@@ -423,13 +422,6 @@ export const cases: CaseItem[] = [
               alt: "Vãos de passagem enquadrados e paredes acabadas no andar novo",
             },
           ],
-        },
-        {
-          titulo: "Forro, piso e pilares",
-          texto:
-            "O retrofit geral da parte interna: troca do piso do shopping, retrofit de todo o forro e preparo de todos os pilares para o revestimento, incluindo as cantoneiras do envidraçamento.",
-          fotoPendente:
-            "Corredor com o piso e o forro novos — de preferência com o antes",
         },
         {
           titulo: "Halls de elevador",
@@ -899,15 +891,23 @@ export const cases: CaseItem[] = [
             },
           ],
         },
-        {
-          titulo: "Decoração de Natal",
-          texto:
-            "A montagem da decoração natalina do shopping é feita pela Tridium e se repete todo ano. Trabalho em altura, com prazo curto e sobre área de público, no período de maior movimento do calendário.",
-          fotoPendente:
-            "A decoração de Natal montada — guirlandas e os elementos do centro",
-        },
       ],
       secoes: [
+        /* OS TRÊS SERVIÇOS SEM FOTO. Saíram da grade porque quadro vazio
+           numa página de imagens parece obra inacabada. O conteúdo fica:
+           as claraboias são um dos argumentos mais fortes do descritivo, e
+           a decoração de Natal é o contrato que se repete todo ano — a
+           coisa que uma administração mais quer ouvir. */
+        {
+          titulo: "O que as fotos não pegaram",
+          texto:
+            "Três serviços desta obra não têm registro fotográfico no arquivo da casa. Estão aqui porque aconteceram, e porque dois deles dizem mais sobre o tipo de trabalho do que boa parte do que está nas imagens acima.",
+          itens: [
+            "AS SEIS CLARABOIAS — a praça recebia luz natural por seis claraboias. As seis foram serradas e cortadas à noite, com profissional protegendo o shopping embaixo durante todo o serviço, e os vãos concretados para o forro fechar no dia seguinte.",
+            "FORRO, PISO E PILARES — o retrofit geral da parte interna: troca do piso do shopping, retrofit de todo o forro e preparo de todos os pilares para o revestimento, incluindo as cantoneiras do envidraçamento.",
+            "DECORAÇÃO DE NATAL — a montagem da decoração natalina do shopping é feita pela Tridium e se repete todo ano. Trabalho em altura, com prazo curto e sobre área de público, no período de maior movimento do calendário.",
+          ],
+        },
         {
           titulo: "Dez anos no mesmo shopping",
           texto:
