@@ -241,6 +241,8 @@ export function GaleriaCases({ cases }: { cases: readonly CaseItem[] }) {
                     prioridade={i === 0}
                     tamanhos="(max-width: 640px) 85vw, (max-width: 1024px) 62vw, 34rem"
                     className="h-full w-full"
+                    href={item.pagina ? `/engenharia/${item.chave}` : undefined}
+                    rotuloDoLink={`Ver a obra ${item.nome}`}
                   />
                 ) : (
                   <FotoPendente
@@ -260,12 +262,13 @@ export function GaleriaCases({ cases }: { cases: readonly CaseItem[] }) {
                   <span className="t-label text-faint">{item.local}</span>
                 </div>
 
-                {/* O LINK FICA NO TÍTULO, E NÃO NO CARD INTEIRO.
-                    O card tem um carrossel de fotos dentro, com setas
-                    próprias: embrulhar tudo num <Link> engoliria os cliques
-                    das setas e deixaria o visitante sem como folhear as
-                    fotos. Título clicável mais a chamada embaixo dão o
-                    mesmo alcance sem tirar nada.
+                {/* CLICÁVEIS: A FOTO E O TÍTULO. O CARD INTEIRO, NÃO.
+                    Embrulhar o card num <Link> engoliria o clique das
+                    setas do carrossel e tiraria o folhear. A foto leva à
+                    página por uma camada dentro do próprio carrossel, por
+                    baixo das setas (ver `href` em CarrosselFotos); o
+                    título leva pelo link de verdade, que é o que teclado e
+                    leitor de tela enxergam.
 
                     Obra sem página continua como estava, em texto parado —
                     link que leva a lugar nenhum é pior que link nenhum. */}

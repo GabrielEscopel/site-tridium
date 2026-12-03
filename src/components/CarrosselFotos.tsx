@@ -19,6 +19,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { IconeSeta } from "./IconesImovel";
 
 /** O mínimo que o carrossel precisa. `FotoImovel` e `FotoCase` se encaixam. */
@@ -38,6 +39,8 @@ export function CarrosselFotos({
   tamanhos = "(min-width: 1280px) 30vw, (min-width: 768px) 45vw, 100vw",
   variante = "padrao",
   sobDemanda = false,
+  href,
+  rotuloDoLink,
 }: {
   fotos: readonly FotoCard[];
   /** true na primeira linha da grade: carrega sem esperar o scroll. */
@@ -60,6 +63,20 @@ export function CarrosselFotos({
    *  Fica opcional porque a carteira de imóveis tem três fotos por card e
    *  ganha mais com o carregamento adiantado do que perde em peso. */
   sobDemanda?: boolean;
+  /** Faz a foto inteira levar a esta página, sem quebrar as setas.
+   *
+   *  POR QUE AQUI DENTRO, e não um <Link> em volta do card: as setas
+   *  precisam aparecer no hover, e `group/foto` mora na raiz deste
+   *  componente. Uma camada irmã por cima ficaria FORA do grupo — o
+   *  ponteiro estaria sobre ela, nunca sobre um descendente da raiz, e as
+   *  setas não apareceriam mais. Dentro, o hover continua valendo.
+   *
+   *  A camada fica em z-[5] e as setas em z-10: clique em seta é seta,
+   *  clique em qualquer outro ponto da foto é navegação. */
+  href?: string;
+  /** O que o link da foto significa, para quem usa leitor de tela. Sem
+      isto a camada entra como link sem nome. */
+  rotuloDoLink?: string;
 }) {
   const [atual, setAtual] = useState(0);
   /* Índices que já foram abertos. Quem saiu do DOM não volta a baixar. */
@@ -98,6 +115,21 @@ export function CarrosselFotos({
           }`}
         />
         )
+      )}
+
+      {href && (
+        /* `tabIndex={-1}` e `aria-hidden` de propósito: quem navega por
+           teclado ou leitor de tela já tem o link do título logo abaixo,
+           com o nome da obra. Dois links para o mesmo lugar, um deles sem
+           texto, só atrapalhariam. Esta camada é atalho de mouse. */
+        <Link
+          href={href}
+          aria-hidden="true"
+          tabIndex={-1}
+          className="absolute inset-0 z-[5]"
+        >
+          <span className="sr-only">{rotuloDoLink ?? "Ver a obra"}</span>
+        </Link>
       )}
 
       {fotos[atual]?.provisoria && (
