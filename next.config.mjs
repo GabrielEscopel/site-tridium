@@ -14,6 +14,17 @@ const nextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     deviceSizes: [360, 480, 640, 768, 1024, 1280, 1600, 1920, 2400],
+
+    /* A capa dos vídeos curtos vem do YouTube. Sem esta liberação o
+       next/image recusa a origem e o quadro fica vazio.
+
+       UM DOMÍNIO SÓ, e só o de miniatura: `i.ytimg.com` não serve nada além
+       de imagem de vídeo. Liberar origem remota é abrir a porta do
+       otimizador de imagens do site para terceiros, então a porta fica do
+       tamanho exato do que precisa passar. */
+    remotePatterns: [
+      { protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" },
+    ],
   },
 };
 

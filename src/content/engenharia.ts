@@ -892,6 +892,29 @@ export const cases: CaseItem[] = [
           ],
         },
       ],
+      /* OS VÍDEOS CURTOS. A seção já existe na página; faltam os links.
+         Cada vaga vira vídeo assim que entrar aqui uma linha com o id — o
+         trecho depois de `/shorts/` ou de `?v=` na URL do YouTube:
+
+             { id: "AbC123xyz", titulo: "Corte de piso de madrugada",
+               legenda: "Corte de concreto" },
+
+         GUARDE O ID, NÃO A URL. Dele saem o player, a capa e o link, e URL
+         copiada do celular vem com `?si=...` de rastreamento grudado.
+
+         É YOUTUBE E NÃO INSTAGRAM por três motivos práticos: o Instagram
+         barra quem não está logado, e boa parte deste público abre o link
+         no computador do trabalho; o embed de Reel em site de terceiro é
+         restrito, então o vídeo não tocaria aqui dentro e o visitante seria
+         jogado num feed de concorrentes; e a miniatura do Instagram vem de
+         CDN com link que expira, enquanto a do YouTube é permanente. */
+      videos: {
+        titulo: "A obra em vídeo",
+        chamada:
+          "Vinte segundos de serviço acontecendo dizem o que uma foto parada não diz. Toque para assistir sem sair da página.",
+        vagas: 10,
+        lista: [],
+      },
       secoes: [
         /* OS TRÊS SERVIÇOS SEM FOTO. Saíram da grade porque quadro vazio
            numa página de imagens parece obra inacabada. O conteúdo fica:

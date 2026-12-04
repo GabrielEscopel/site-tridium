@@ -9,6 +9,7 @@ import { FotoPendente } from "@/components/FotoPendente";
 import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/Reveal";
 import { Botao, Pendente, Rotulo } from "@/components/ui";
+import { VideosDaObra } from "@/components/VideosDaObra";
 import type { FrenteDeObra } from "@/components/GaleriaCases";
 import { buscarCase, cases, casesComPagina } from "@/content/engenharia";
 import {
@@ -225,6 +226,21 @@ export default async function ObraPage({
                 </li>
               ))}
             </ul>
+          </Bloco>
+        )}
+
+        {/* ================= OS VÍDEOS =================
+            Entre a grade de fotos e o texto, de propósito: quem abre a
+            página olha imagem, depois assiste, e só então lê. Vídeo
+            vertical curto mostra obra de um jeito que foto parada não
+            alcança — a câmera acompanha o serviço acontecendo. */}
+        {pagina.videos && (
+          <Bloco titulo={pagina.videos.titulo}>
+            <VideosDaObra
+              lista={pagina.videos.lista}
+              vagas={pagina.videos.vagas}
+              chamada={pagina.videos.chamada}
+            />
           </Bloco>
         )}
 

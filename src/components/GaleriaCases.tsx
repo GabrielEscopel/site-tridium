@@ -18,6 +18,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { prefereMovimentoReduzido } from "@/lib/motion";
 import { CarrosselFotos, type FotoCard } from "./CarrosselFotos";
+import type { VideoCurto } from "./VideosDaObra";
 import { FotoPendente } from "./FotoPendente";
 
 export interface CaseItem {
@@ -119,6 +120,17 @@ export interface PaginaObra {
   numeros?: readonly { valor: string; rotulo: string }[];
   /** As frentes de trabalho, em grade visual. */
   frentes?: readonly FrenteDeObra[];
+  /** Os vídeos curtos da obra, em fileira 9:16 logo abaixo das fotos.
+   *
+   *  `vagas` é quantos quadros a fileira mostra no total: com lista menor,
+   *  o resto aparece como espaço numerado à espera do link. Serve para a
+   *  seção já existir na página antes de os vídeos existirem. */
+  videos?: {
+    titulo: string;
+    chamada?: string;
+    vagas?: number;
+    lista: readonly VideoCurto[];
+  };
   /** Ficha técnica. Valor em `[A CONFIRMAR]` aparece como pendente, e não some. */
   ficha: readonly { rotulo: string; valor: string }[];
   /** O aprofundamento, na ordem de leitura. */
