@@ -954,23 +954,21 @@ export const cases: CaseItem[] = [
             titulo: "Reforma com o shopping aberto",
             legenda: "Sem parar a operação",
           },
-          /*  AS VAGAS 08, 09 E 10 CONTINUAM VAZIAS DE PROPÓSITO.
-           *
-           *  O cliente mandou mais três links, e os três vídeos estão
-           *  PRIVADOS no YouTube (a página responde "Vídeo privado" /
-           *  LOGIN_REQUIRED, e nenhum tamanho de capa existe em i.ytimg.com,
-           *  nem o hqdefault, que existe para todo vídeo público):
-           *
-           *    OEyjx6QRCzc  Como é Feita a Pintura em Grandes Alturas
-           *    eOsq4HqKxzY  Ampliação da Smart Fit no Floripa Shopping
-           *    xlbOOiSBUcc  Concretagem de Laje na Ampliação da Smart Fit
-           *
-           *  Vídeo privado não aceita embed: o cartão ficaria preto escrito
-           *  "Vídeo privado" para o visitante. Basta o cliente trocar a
-           *  visibilidade para Público ou Não listado no YouTube Studio —
-           *  "Não listado" já funciona, porque embeda e tem capa. Aí estes
-           *  três entram aqui do mesmo jeito que os de cima.
-           */
+          {
+            id: "OEyjx6QRCzc",
+            titulo: "Pintura em grandes alturas",
+            legenda: "Bastidores da obra",
+          },
+          {
+            id: "eOsq4HqKxzY",
+            titulo: "A ampliação da Smart Fit",
+            legenda: "Academia dentro do shopping",
+          },
+          {
+            id: "xlbOOiSBUcc",
+            titulo: "Concretagem de laje na Smart Fit",
+            legenda: "Estrutura da ampliação",
+          },
         ],
       },
       secoes: [
