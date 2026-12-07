@@ -42,28 +42,42 @@ export interface VideoCurto {
   titulo: string;
   /** Uma linha dizendo que serviço aparece. Opcional. */
   legenda?: string;
-  /** Capa própria, quando a do YouTube não servir.
+  /** Capa própria, quando nenhuma das do YouTube servir.
    *
-   *  A capa automática usa `oardefault.jpg`, que é a do formato ORIGINAL —
-   *  vertical, no caso de Shorts. As outras (`maxresdefault`, `hqdefault`)
-   *  vêm em 16:9 e, dentro de um quadro 9:16, apareceriam com um recorte
-   *  central muito ampliado. */
+   *  Caminho de arquivo no site, como `/img/engenharia/floripa/video-02.webp`.
+   *  Serve para os vídeos em que o YouTube não gera a capa vertical: a queda
+   *  automática resolve, mas com recorte central de uma imagem 16:9. Um
+   *  quadro tirado do próprio vídeo fica melhor. */
   capa?: string;
 }
 
-/* AS DUAS CAPAS DO YOUTUBE, e por que precisamos das duas.
+/* AS CAPAS DO YOUTUBE, em três tentativas.
  *
  * `oardefault.jpg` é a do formato ORIGINAL: vertical, no caso de Shorts. É a
- * que queremos, porque num quadro 9:16 a capa 16:9 entraria com um recorte
+ * que queremos, porque num quadro 9:16 a capa 16:9 entra com um recorte
  * central muito ampliado.
  *
- * SÓ QUE ELA NÃO EXISTE PARA VÍDEO COMUM — o YouTube devolve 404, e o quadro
- * ficaria quebrado. Conferido: num vídeo 16:9, `oardefault` dá 404 e
- * `hqdefault` dá 200. Como o link que chegar pode ser de qualquer um dos
- * dois, o quadro tenta a vertical e cai para a padrão se ela não vier. */
-const capaVertical = (id: string) =>
-  `https://i.ytimg.com/vi/${id}/oardefault.jpg`;
-const capaPadrao = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+ * SÓ QUE ELA NEM SEMPRE EXISTE. Conferido nos cinco primeiros vídeos desta
+ * obra: três têm, dois dão 404 — e os dois são Shorts, então não é só uma
+ * questão de o vídeo ser 16:9. O YouTube simplesmente não gera essa capa
+ * para todos. Sem queda, esses dois quadros ficariam vazios.
+ *
+ * A ORDEM, do melhor ao que sempre existe:
+ *   oardefault     vertical, 1080 de largura. O que queremos.
+ *   maxresdefault  16:9, 1280. Recortada no quadro, mas nítida em retina.
+ *   sddefault      16:9, 640.
+ *   hqdefault      16:9, 480. A rede de segurança.
+ *
+ * OS QUATRO DEGRAUS SÃO NECESSÁRIOS, e isso foi medido: nos dois vídeos
+ * sem capa vertical, `maxresdefault` e `hq720` também dão 404 e só
+ * `sddefault` e `hqdefault` respondem. Sem o degrau do meio a capa desses
+ * dois cairia direto para 480px, mole num card que pede 448 em retina. */
+const capasPossiveis = (id: string) => [
+  `https://i.ytimg.com/vi/${id}/oardefault.jpg`,
+  `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`,
+  `https://i.ytimg.com/vi/${id}/sddefault.jpg`,
+  `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+];
 
 export function VideosDaObra({
   lista,
@@ -146,10 +160,10 @@ function Quadro({
   tocando: boolean;
   aoTocar: () => void;
 }) {
-  const [capaFalhou, setCapaFalhou] = useState(false);
+  const [tentativa, setTentativa] = useState(0);
+  const candidatas = capasPossiveis(video.id);
   const capa =
-    video.capa ??
-    (capaFalhou ? capaPadrao(video.id) : capaVertical(video.id));
+    video.capa ?? candidatas[Math.min(tentativa, candidatas.length - 1)];
 
   return (
     <figure>
@@ -174,7 +188,7 @@ function Quadro({
               alt=""
               fill
               loading="lazy"
-              onError={() => setCapaFalhou(true)}
+              onError={() => setTentativa((t) => t + 1)}
               sizes="(min-width: 1024px) 14rem, (min-width: 640px) 34vw, 55vw"
               className="object-cover transition-transform duration-500 group-hover/play:scale-[1.03]"
             />

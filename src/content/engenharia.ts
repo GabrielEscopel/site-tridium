@@ -913,7 +913,38 @@ export const cases: CaseItem[] = [
         chamada:
           "Vinte segundos de serviço acontecendo dizem o que uma foto parada não diz. Toque para assistir sem sair da página.",
         vagas: 10,
-        lista: [],
+        /* TÍTULO DO CARD ≠ TÍTULO DO YOUTUBE. Lá o título é longo porque
+           disputa atenção em feed e serve de busca. Aqui o card tem 14rem,
+           e "Transformação da Praça de Alimentação do Floripa Shopping |
+           Obra Finalizada" ocuparia cinco linhas debaixo da capa. O que
+           está escrito é o mesmo, encurtado — nada que o vídeo não diga. */
+        lista: [
+          {
+            id: "EbyUjsna7Pw",
+            titulo: "A praça de alimentação pronta",
+            legenda: "Obra finalizada",
+          },
+          {
+            id: "nWUmI_SK4-0",
+            titulo: "Pintura, revestimentos e acabamentos",
+            legenda: "Retrofit interno",
+          },
+          {
+            id: "1uBNuDA3jQo",
+            titulo: "Pintura técnica em shopping",
+            legenda: "Conforto visual",
+          },
+          {
+            id: "MTKmRExA5sQ",
+            titulo: "Muito além da estética",
+            legenda: "Engenharia e acabamento",
+          },
+          {
+            id: "LXxNqbIJOGU",
+            titulo: "Concretagem no Floripa Shopping",
+            legenda: "Engenharia na prática",
+          },
+        ],
       },
       secoes: [
         /* OS TRÊS SERVIÇOS SEM FOTO. Saíram da grade porque quadro vazio
