@@ -944,6 +944,33 @@ export const cases: CaseItem[] = [
             titulo: "Concretagem no Floripa Shopping",
             legenda: "Engenharia na prática",
           },
+          {
+            id: "u80sSpa929o",
+            titulo: "Reforma e ampliação da Smart Fit",
+            legenda: "Obra em andamento",
+          },
+          {
+            id: "hkxEdSCHfJY",
+            titulo: "Reforma com o shopping aberto",
+            legenda: "Sem parar a operação",
+          },
+          /*  AS VAGAS 08, 09 E 10 CONTINUAM VAZIAS DE PROPÓSITO.
+           *
+           *  O cliente mandou mais três links, e os três vídeos estão
+           *  PRIVADOS no YouTube (a página responde "Vídeo privado" /
+           *  LOGIN_REQUIRED, e nenhum tamanho de capa existe em i.ytimg.com,
+           *  nem o hqdefault, que existe para todo vídeo público):
+           *
+           *    OEyjx6QRCzc  Como é Feita a Pintura em Grandes Alturas
+           *    eOsq4HqKxzY  Ampliação da Smart Fit no Floripa Shopping
+           *    xlbOOiSBUcc  Concretagem de Laje na Ampliação da Smart Fit
+           *
+           *  Vídeo privado não aceita embed: o cartão ficaria preto escrito
+           *  "Vídeo privado" para o visitante. Basta o cliente trocar a
+           *  visibilidade para Público ou Não listado no YouTube Studio —
+           *  "Não listado" já funciona, porque embeda e tem capa. Aí estes
+           *  três entram aqui do mesmo jeito que os de cima.
+           */
         ],
       },
       secoes: [
