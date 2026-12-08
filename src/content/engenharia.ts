@@ -306,31 +306,43 @@ export const cases: CaseItem[] = [
         {
           titulo: "Seis mesaninos",
           texto:
-            "Em seis pontos havia vãos abertos com guarda-corpo, olhando para o piso de baixo. Guarda-corpo removido, malha e laje concretadas em cima, fechamento em gesso por baixo e iluminação trocada — área comercial nova sem ampliar o prédio.",
+            "Em seis pontos havia vãos abertos com guarda-corpo, olhando para o piso de baixo. Guarda-corpo removido, malha e laje concretadas em cima, fechamento em gesso por baixo e iluminação trocada — área comercial nova sem ampliar o prédio. Nas fotos a mesma área em três tempos: a concretagem de madrugada, o piso assentado e, depois, loja e café funcionando onde antes era vão.",
+          /*  ORDEM DAS FOTOS: OBRA PRIMEIRO, RESULTADO DEPOIS.
+           *
+           *  As seis fotos estavam na ordem do arquivo, e as duas que provam
+           *  o serviço (a concretagem e o piso recém-assentado) caíam nas
+           *  posições 5 e 6, atrás de quatro fotos de sofá. Quem abria o
+           *  card via uma loja de móveis e não entendia o que a casa fez
+           *  ali — foi exatamente o que o cliente apontou ao revisar.
+           *
+           *  Agora abre com a malha e o concreto sobre o vão, passa pelo
+           *  deck pronto e só então mostra o espaço ocupado. O resultado
+           *  só vale alguma coisa depois que se vê o vão que ele cobriu.
+           */
           fotos: [
             {
-              src: "/img/engenharia/floripa/mesaninos-01.webp",
-              alt: "Piso superior pronto e ocupado por loja, com a escada rolante e a claraboia ao fundo",
-            },
-            {
-              src: "/img/engenharia/floripa/mesaninos-02.webp",
-              alt: "Área de estar montada sobre o mesanino: sofás, mesas e jardineiras",
-            },
-            {
-              src: "/img/engenharia/floripa/mesaninos-03.webp",
-              alt: "Mesanino em uso, com mobiliário de loja e o guarda-corpo novo",
+              src: "/img/engenharia/floripa/mesaninos-05.webp",
+              alt: "Malha de aço estendida sobre o vão e a laje sendo concretada de madrugada, com a escada rolante na beirada",
             },
             {
               src: "/img/engenharia/floripa/mesaninos-04.webp",
-              alt: "Piso novo assentado sobre a laje do mesanino, antes da mobília",
+              alt: "A laje pronta com o piso de madeira assentado, e o guarda-corpo antigo desmontado e empilhado ao lado",
             },
             {
-              src: "/img/engenharia/floripa/mesaninos-05.webp",
-              alt: "Malha de aço e concretagem da laje do mesanino, sobre o vão",
+              src: "/img/engenharia/floripa/mesaninos-02.webp",
+              alt: "Café e área de estar funcionando sobre o piso novo, junto ao vão central",
+            },
+            {
+              src: "/img/engenharia/floripa/mesaninos-01.webp",
+              alt: "Loja de móveis ocupando a área ganha, com a claraboia e as escadas rolantes ao fundo",
             },
             {
               src: "/img/engenharia/floripa/mesaninos-06.webp",
-              alt: "Mesanino pronto visto do corredor, com o piso de mármore à frente",
+              alt: "A mesma área vista de frente, com o mobiliário de loja até o limite do guarda-corpo de vidro",
+            },
+            {
+              src: "/img/engenharia/floripa/mesaninos-03.webp",
+              alt: "Outro ângulo da área em uso, com o guarda-corpo de vidro no limite da laje",
             },
           ],
         },
